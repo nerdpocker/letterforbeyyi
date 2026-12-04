@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Birthday Music Box</title>
+<title>Birthday Jt</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--pill:rgba(10,18,52,.8);--pt:#FFF1D0;--tt:#FFD982;--card:#FFF6E4;--ct:#2A1F4F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -21,7 +21,8 @@ body.day #bgd{opacity:1}
 #stars,#bokeh{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity 2.4s}#bokeh{opacity:.35}body.day #stars{opacity:.15}body.day #bokeh{opacity:.25}
 #world{position:fixed;inset:0;width:100%;height:100%;overflow:visible}
 #title{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(28px,8vw,38px);color:var(--tt);text-shadow:0 0 22px rgba(255,200,100,.35);z-index:5;pointer-events:none;transition:color 2s}
-#hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:0;right:0;text-align:center;z-index:36;pointer-events:none;padding:0 14px}
+#title small{display:block;font:400 15px/1.3 'Fredoka',system-ui,sans-serif;letter-spacing:.6px;margin-top:2px;opacity:.9;text-shadow:none}
+#hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 88px);left:0;right:0;text-align:center;z-index:36;pointer-events:none;padding:0 14px}
 #hint{display:inline-block;color:rgba(255,241,208,.92);font-size:15px;line-height:1.4;max-width:340px;text-shadow:0 1px 10px rgba(5,8,24,.85),0 0 2px rgba(5,8,24,.6)}
 .btn{font:inherit;font-weight:600;font-size:16px;letter-spacing:.3px;color:#2A1F4F;border:0;border-radius:999px;padding:12px 30px;cursor:pointer;background:linear-gradient(180deg,#FFEFB8 0%,#F2C75C 55%,#D9A53A 100%);box-shadow:0 8px 22px rgba(232,184,74,.32),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(120,70,0,.18);touch-action:manipulation;transition:transform .15s,box-shadow .15s,filter .15s}
 .btn:hover{filter:brightness(1.06)}
@@ -60,7 +61,7 @@ body.day #bgd{opacity:1}
 #play{position:fixed;inset:0;z-index:35;overflow:hidden}.pb{position:absolute;bottom:-130px;width:64px;height:78px;border-radius:50% 50% 48% 48%;cursor:pointer;animation:up linear forwards;box-shadow:inset -8px -8px 14px rgba(0,0,0,.14),inset 8px 8px 12px rgba(255,255,255,.35)}.pb::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:54px;background:rgba(255,255,255,.4)}
 .one{position:absolute;width:92px;height:112px;border-radius:50% 50% 48% 48%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#FFA3C2,#FF4F86 65%,#D93A70);box-shadow:0 0 30px rgba(255,111,156,.5);transform-origin:50% 100%;animation:fb 1.8s cubic-bezier(.3,1.3,.5,1) forwards,bob 2.4s ease-in-out 1.8s infinite alternate}.one::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:70px;background:rgba(255,255,255,.5)}
 @keyframes fb{from{transform:translateY(0) scale(.2);opacity:0}to{transform:translateY(-26vh) scale(1);opacity:1}}@keyframes bob{from{transform:translateY(-26vh) rotate(-4deg)}to{transform:translateY(-29vh) rotate(4deg)}}
-.hb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;color:#FFF1D0;text-shadow:0 0 28px rgba(255,170,90,.8),0 4px 0 rgba(42,31,79,.5)}.hb span{font-size:clamp(54px,18vw,92px);line-height:1;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}.hb em{font:400 17px/1.5 'Fredoka',sans-serif;margin:16px auto 0;max-width:330px;padding:0 16px;animation:pop .6s .7s both}
+.hb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;color:#FFF1D0;text-shadow:0 0 28px rgba(255,170,90,.8),0 4px 0 rgba(42,31,79,.5)}.hb span{font-size:clamp(44px,14vw,80px);line-height:1;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}.hb em{font:400 17px/1.5 'Fredoka',sans-serif;margin:16px auto 0;max-width:330px;padding:0 16px;animation:pop .6s .7s both}
 .ew{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.env2{position:relative;width:min(290px,80vw);height:184px;cursor:pointer;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;transition:transform .8s .6s,opacity .6s .7s}.env2>*{position:absolute}.env2 .eb{inset:0;background:#E58FAA;border:3px solid #2A1F4F;border-radius:10px}.env2 .ef{left:0;right:0;top:0;height:98px;background:#F4B0C5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:4}.env2 .el{left:14px;right:14px;top:10px;height:150px;background:#fff;border-radius:8px;z-index:2;transition:transform .7s .4s}.env2 .ex{inset:0;z-index:3;background:#F7C3D3;border-radius:0 0 10px 10px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}.env2 .sl{left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:linear-gradient(135deg,#FFEFB8,#E8B84A);color:#A8312F;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:5;border:2px solid #2A1F4F;transition:opacity .3s}.env2.open .sl{opacity:0}.env2.open .ef{transform:rotateX(180deg);z-index:1}.env2.open .el{transform:translateY(-70px)}.env2.open{transform:translateY(70px) scale(.85);opacity:0;pointer-events:none}
 #play .lt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:360px;width:calc(100% - 32px);animation:popc .6s cubic-bezier(.3,1.4,.5,1) both}.lt .bd{max-height:50vh;overflow:auto;padding-right:4px}.lt p{font-size:16.5px;line-height:1.55;text-align:left;margin:0 0 10px}.lt .btn{margin-top:10px}
 @keyframes popc{from{transform:translate(-50%,-46%) scale(.9);opacity:0}}
@@ -90,18 +91,18 @@ body.day #bgd{opacity:1}
 </head>
 <body>
 <div id="bgn" class="bg"></div><div id="bgd" class="bg"></div><div id="stars"></div><div id="bokeh"></div>
-<div id="title">Birthday Music Box</div>
+<div id="title">Birthday Music Box<small>dari Lia untuk Toti</small></div>
 <div id="hud"><div id="hint"></div></div>
-<svg id="world" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Antique music box holding a tiny birthday cake diorama"></svg>
+<svg id="world" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kotak musik antik berisi diorama kue ulang tahun mungil"></svg>
 <canvas id="cf"></canvas>
-<div id="bar"><button id="replay" class="btn" hidden>Play again</button></div>
+<div id="bar"><button id="replay" class="btn" hidden>Putar lagi</button></div>
 <div id="play" hidden></div>
-<div id="card" class="ov" hidden><div class="tkw"><div class="card tk"><div class="tkh"><span class="tag">COUPON</span><div class="gi" id="gi"></div></div><div class="tkb"><h3 id="ct"></h3><p id="cmsg"></p><small>Valid forever · No expiry, no fine print</small><button id="cc" class="btn">Claim coupon</button></div></div></div></div>
+<div id="card" class="ov" hidden><div class="tkw"><div class="card tk"><div class="tkh"><span class="tag">KUPON</span><div class="gi" id="gi"></div></div><div class="tkb"><h3 id="ct"></h3><p id="cmsg"></p><small>Berlaku selamanya · Tanpa kedaluwarsa, tanpa syarat dan ketentuan</small><button id="cc" class="btn">Klaim kupon</button></div></div></div></div>
 <script>
 const $=s=>document.querySelector(s),INK='#2A1F4F',COL=['#FF6F9C','#4FD8D6','#FFD23F','#9B7BFF','#FF9F43'];
 const NF={g:392,A:440,B:493.9,C:523.3,D:587.3,E:659.3,F:698.5,G:784};
 const SEQ='g.75 g.25 A1 g1 C1 B2 g.75 g.25 A1 g1 D1 C2 g.75 g.25 G1 E1 C1 B1 A1 F.75 F.25 E1 C1 D1 C2'.split(' '),LIGHT=[1,7,13,19,24];
-const ITEMS=[['🎟️','One Free Wish','Redeemable anytime, for anything within reason. No questions asked.'],['🍰','One Treat on Me','Dinner, dessert, or both. You pick the place, I’ll bring the appetite.'],['🎁','One Day, Your Rules','You choose everything: the plan, the food, the playlist. I just show up.']];
+const ITEMS=[['🎟️','Satu Permintaan Gratis','Bisa ditukar kapan saja, untuk apa saja yang masuk akal. Tanpa tanya-tanya.'],['🍰','Satu Traktiran dariku','Makan malam, dessert, atau dua-duanya. Kamu pilih tempatnya, aku yang bawa lapar.'],['🎁','Sehari Aturan Kamu','Kamu yang tentuin semuanya: rencana, makanan, playlist. Aku tinggal datang.']];
 let phase='key',prog=0,rot=0,sound=true,ac,TM=[],tempo=1,tIdx=0,gifts=0,D=[],ang=0;
 const T=(f,ms)=>TM.push(setTimeout(f,ms)),hint=t=>$('#hint').textContent=t,W=$('#world');
 function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
@@ -133,7 +134,7 @@ function build(){
   s+=`<g id="items"><g transform="translate(80 386)"><rect x="-3" y="-30" width="6" height="30" fill="#6B4A3A" stroke="${INK}" stroke-width="2"/><g fill="#3FA386" stroke="${INK}" stroke-width="2.2"><circle cy="-48" r="20"/><circle cx="-15" cy="-36" r="14"/><circle cx="15" cy="-36" r="14"/></g>`+[[-8,-52],[9,-46],[-16,-36],[14,-33],[0,-60]].map(([x,y],i)=>`<circle class="tw" cx="${x}" cy="${y}" r="2" fill="#FFE9A8" style="animation-delay:${i*.3}s"/>`).join('')+`</g><g transform="translate(318 386)"><rect x="-18" y="-14" width="36" height="5" rx="2" fill="#C98B5B" stroke="${INK}" stroke-width="2"/><rect x="-16" y="-9" width="4" height="9" fill="#6B4A3A"/><rect x="12" y="-9" width="4" height="9" fill="#6B4A3A"/><path d="M-18 -26H18" stroke="#C98B5B" stroke-width="4" stroke-linecap="round"/><rect x="-16" y="-24" width="3" height="10" fill="#6B4A3A"/><rect x="13" y="-24" width="3" height="10" fill="#6B4A3A"/></g><g id="dB"><g class="dc">${dancer('#F4A6BE')}</g><g class="dc">${dancer('#FFD982')}</g></g><g transform="translate(200 388)">${cakeG()}</g><g id="dF"><g class="dc">${dancer('#F4A6BE')}</g><g class="dc">${dancer('#FFD982')}</g></g></g>`;
   s+=`<rect x="54" y="400" width="292" height="160" rx="12" fill="url(#bx)" stroke="url(#gd)" stroke-width="4"/><rect x="58" y="404" width="284" height="30" rx="8" fill="#10193F" opacity=".55"/>`+Array.from({length:12},(_,i)=>`<circle cx="${74+i*23.3}" cy="419" r="3.4" fill="url(#gd)"/>`).join('')+`<rect x="58" y="540" width="284" height="16" rx="6" fill="url(#gd)" stroke="${INK}" stroke-width="2"/>`;
   s+=[66,158,250].map((x,i)=>`<g class="dr" data-i="${i}"><rect x="${x}" y="446" width="84" height="84" rx="8" fill="#1A0A18"/><g class="df"><rect x="${x}" y="446" width="84" height="84" rx="8" fill="#2B4590" stroke="url(#gd)" stroke-width="2.6"/><rect x="${x+7}" y="453" width="70" height="70" rx="5" fill="none" stroke="url(#gd)" stroke-width="1.2" opacity=".7"/><circle class="knob" cx="${x+42}" cy="${488}" r="6" fill="url(#gd)" stroke="${INK}" stroke-width="1.6"/></g></g>`).join('');
-  s+=`<g transform="translate(368 480)" id="key" tabindex="0" role="button" aria-label="Music box winding key"><rect x="-26" y="-4" width="22" height="8" fill="url(#gd)" stroke="${INK}" stroke-width="2"/><circle id="kp" r="31" fill="none" stroke="#FFD982" stroke-width="3" stroke-dasharray="0 200" transform="rotate(-90)" opacity=".8"/><g id="kr"><ellipse cy="-15" rx="10" ry="15" fill="url(#gd)" stroke="${INK}" stroke-width="2.4"/><ellipse cy="15" rx="10" ry="15" fill="url(#gd)" stroke="${INK}" stroke-width="2.4"/><circle r="7" fill="url(#gd)" stroke="${INK}" stroke-width="2.4"/></g><circle r="34" fill="transparent"/></g>`;
+  s+=`<g transform="translate(368 480)" id="key" tabindex="0" role="button" aria-label="Kunci pemutar kotak musik"><rect x="-26" y="-4" width="22" height="8" fill="url(#gd)" stroke="${INK}" stroke-width="2"/><circle id="kp" r="31" fill="none" stroke="#FFD982" stroke-width="3" stroke-dasharray="0 200" transform="rotate(-90)" opacity=".8"/><g id="kr"><ellipse cy="-15" rx="10" ry="15" fill="url(#gd)" stroke="${INK}" stroke-width="2.4"/><ellipse cy="15" rx="10" ry="15" fill="url(#gd)" stroke="${INK}" stroke-width="2.4"/><circle r="7" fill="url(#gd)" stroke="${INK}" stroke-width="2.4"/></g><circle r="34" fill="transparent"/></g>`;
   s+=`<ellipse id="disc" cx="200" cy="384" rx="116" ry="17" fill="transparent" pointer-events="none"/>`;
   W.innerHTML=s;
 }
@@ -161,44 +162,44 @@ function dtick(){if(phase!=='key'){ang+=.03*(phase==='play'?tempo:.8);
     B[i].setAttribute('transform',t);F[i].setAttribute('transform',t);B[i].style.opacity=front?0:1;F[i].style.opacity=front?1:0}}
   requestAnimationFrame(dtick)}
 /* flow */
-function setProg(){const p=Math.min(1,prog/720);$('#kp').setAttribute('stroke-dasharray',`${(p*194.8).toFixed(1)} 200`);if(phase==='key')hint(`Winding the key… ${Math.round(p*100)}%`)}
+function setProg(){const p=Math.min(1,prog/720);$('#kp').setAttribute('stroke-dasharray',`${(p*194.8).toFixed(1)} 200`);if(phase==='key')hint(`Memutar kunci… ${Math.round(p*100)}%`)}
 function addTurn(d){if(phase!=='key')return;const before=Math.floor(prog/45);prog+=d;rot+=d;$('#kr').style.transform=`rotate(${rot}deg)`;
   if(Math.floor(prog/45)>before)mb(900+prog,.12,.05);setProg();if(prog>=720)openBox()}
-function openBox(){phase='opening';hint('The lid opens slowly…');mb(523,1,.1);W.classList.add('open');
+function openBox(){phase='opening';hint('Tutupnya terbuka perlahan…');mb(523,1,.1);W.classList.add('open');
   T(()=>{W.classList.add('rise');[392,523,659,784].forEach((f,i)=>T(()=>mb(f,1),i*140));motes()},900);
-  T(()=>{phase='ready';hint('Listen… the candles light up with the melody.');play(0)},2600);
+  T(()=>{phase='ready';hint('Dengarkan… lilinnya menyala mengikuti melodi.');play(0)},2600);
   setInterval(()=>{if(['play','wish','ready'].includes(phase))motes()},5000)}
 function play(i){if(i===0)phase='play';
-  if(i>=SEQ.length){phase='wish';W.classList.add('wishing');hint('Make a wish, then tap the candles to blow them out.');return}
+  if(i>=SEQ.length){phase='wish';W.classList.add('wishing');hint('Buat permohonan, lalu ketuk lilinnya untuk meniupnya.');return}
   const n=SEQ[i];mb(NF[n[0]],.9);note();const k=LIGHT.indexOf(i);if(k>=0){const c=document.querySelector(`.cd[data-i="${k}"]`);c.classList.add('lit');mb(1318,.3,.05)}
   T(()=>play(i+1),parseFloat(n.slice(1))*250/tempo)}
 function extinguish(i){const g=document.querySelector(`.cd[data-i="${i}"]`);if(!g||g.classList.contains('off'))return;g.classList.add('off');mb(300+i*70,.2,.08);
-  if(!document.querySelector('.cd:not(.off)')&&phase==='wish'){phase='bloom';wishUp();document.body.classList.add('day');hint('Your wish is floating up to the sky ✨');T(()=>{phase='drawers';W.classList.add('dh');hint('There are 3 little drawers on the music box. Open them one by one (0/3)')},3200)}}
+  if(!document.querySelector('.cd:not(.off)')&&phase==='wish'){phase='bloom';wishUp();document.body.classList.add('day');hint('Permohonanmu melayang naik ke langit ✨');T(()=>{phase='drawers';W.classList.add('dh');hint('Ada 3 laci kecil di kotak musik. Buka satu per satu (0/3)')},3200)}}
 function blowFrom(i){if(phase!=='wish')return;noise(1);document.querySelectorAll('.cd').forEach(g=>{const k=+g.dataset.i;T(()=>extinguish(k),Math.abs(k-i)*170)})}
 function burst(x,y,i){const cols=[['#FFD982','#fff'],COL,['#FFD982','#FF6F9C','#4FD8D6','#fff']][i];add(Array.from({length:rm?14:i===1?60:80},(_,k)=>{const a=Math.random()*6.283,v=2+Math.random()*5;return i===1?{k:'c',x,y,vx:Math.cos(a)*v,vy:-Math.abs(Math.sin(a))*v-2,g:.12,s:6+Math.random()*6,a:Math.random()*6,va:.25,l:110,c:cols[k%cols.length]}:{k:'w',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.05,s:2+Math.random()*2,l:70+Math.random()*30,ph:0,c:cols[k%cols.length]}}))}
-function done(){gifts++;phase='drawers';hint(`3 little drawers (${gifts}/3)`);
-  if(gifts===3){phase='end';confetti();balloons();[523,659,784,1047,1318].forEach((f,k)=>T(()=>mb(f,1),300+k*140));T(()=>{hint('Happy birthday! May every wish you made come true ✨');$('#replay').hidden=false},900)}}
+function done(){gifts++;phase='drawers';hint(`3 laci kecil (${gifts}/3)`);
+  if(gifts===3){phase='end';confetti();balloons();[523,659,784,1047,1318].forEach((f,k)=>T(()=>mb(f,1),300+k*140));T(()=>{hint('Selamat ulang tahun, Toti! Semoga semua permohonanmu terkabul ✨');$('#replay').hidden=false},900)}}
 function openDrawer(i){const d=document.querySelector(`.dr[data-i="${i}"]`);if(d.classList.contains('op'))return;d.classList.add('op');phase='game';
   const[bx,by]=pos(d);burst(bx,by,0);mb(784,.5);mb(988,.6,.1);
   if(i===0)oneBalloon(d);
   else if(i===1){$('#gi').textContent=ITEMS[0][0];$('#ct').textContent=ITEMS[0][1];$('#cmsg').textContent=ITEMS[0][2];$('#card').hidden=false}
   else envelope()}
 function oneBalloon(d){const L=$('#play');L.hidden=false;L.innerHTML='';L.style.background='';const[bx,by]=pos(d);
-  const b=document.createElement('div');b.className='one';b.style.cssText=`left:${bx-46}px;top:${by-100}px`;L.appendChild(b);hint('A balloon floated out of the drawer! Tap it.');
+  const b=document.createElement('div');b.className='one';b.style.cssText=`left:${bx-46}px;top:${by-100}px`;L.appendChild(b);hint('Ada balon keluar dari laci! Ketuk balonnya.');
   b.addEventListener('pointerdown',e=>{e.stopPropagation();const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;b.remove();
     burst(x,y,1);burst(x,y,0);mb(260,.25,.18);mb(880,.5,.1);L.style.background='rgba(6,11,31,.55)';
-    const h=document.createElement('div');h.className='hb';h.innerHTML='<span>Happy</span><span style="animation-delay:.25s">Birthday!</span><em>Today the world celebrates the day you arrived, and it has been brighter ever since. Here’s to you, and to every good thing already on its way ✨</em>';L.appendChild(h);
+    const h=document.createElement('div');h.className='hb';h.innerHTML='<span>Selamat</span><span style="animation-delay:.25s">Ulang Tahun!</span><em>Hari ini dunia merayakan hari kamu hadir, dan sejak itu dunia jadi lebih terang. Semoga semua hal baik segera datang untukmu ✨</em>';L.appendChild(h);
     $('#hud').style.visibility='hidden';T(confetti,300);[523,659,784,1047,1318].forEach((f,k)=>T(()=>mb(f,1),400+k*150));
-    const fin=()=>{if(fin.d)return;fin.d=1;L.hidden=true;L.innerHTML='';L.style.background='';$('#hud').style.visibility='';done()};const xb=document.createElement('button');xb.className='x';xb.textContent='✕';xb.setAttribute('aria-label','Close');xb.onclick=fin;L.appendChild(xb);T(fin,6200)},{once:true})}
+    const fin=()=>{if(fin.d)return;fin.d=1;L.hidden=true;L.innerHTML='';L.style.background='';$('#hud').style.visibility='';done()};const xb=document.createElement('button');xb.className='x';xb.textContent='✕';xb.setAttribute('aria-label','Tutup');xb.onclick=fin;L.appendChild(xb);T(fin,6200)},{once:true})}
 function envelope(){const L=$('#play');L.hidden=false;L.style.background='';
-  L.innerHTML='<div class="ew"><div class="env2"><div class="eb"></div><div class="el"></div><div class="ex"></div><div class="sl">♥</div><div class="ef"></div></div></div>';hint('An envelope slid out of the drawer. Tap it to open.');
+  L.innerHTML='<div class="ew"><div class="env2"><div class="eb"></div><div class="el"></div><div class="ex"></div><div class="sl">♥</div><div class="ef"></div></div></div>';hint('Ada amplop keluar dari laci. Ketuk untuk membukanya.');
   const e=L.querySelector('.env2');
   e.addEventListener('pointerdown',()=>{if(e.classList.contains('open'))return;e.classList.add('open');[392,523,659,784].forEach((f,k)=>T(()=>mb(f,1),k*130));L.style.background='rgba(6,11,31,.6)';
-    T(()=>{hint('Take your time reading ✨');const c=document.createElement('div');c.className='card lt';
-      c.innerHTML='<h3>A prayer for you</h3><div class="bd"><p>May this year be gentle with you, and generous too. May your health stay strong, your heart stay light, and your days be full of people who make you feel at home.</p><p>May the doors you knock on open, the dreams you carry grow wings, and every worry you hold find its way to peace. When things get heavy, may you remember how far you have already come.</p><p>And may every wish you made tonight find its way back to you, one by one. Thank you for being exactly who you are.</p><p class="sig">Happy birthday, with all my love ♥</p></div><button class="btn">Close the letter</button>';
+    T(()=>{hint('Baca pelan-pelan ya');const c=document.createElement('div');c.className='card lt';
+      c.innerHTML='<h3>Untuk Toti</h3><div class="bd"><p>selamat ulang tahun, sayang! wish you all the best yaa. terimakasih banyak sudah bertahan sejauh ini, terimakasih sudah lahir di dunia ini. aku berdoa agar umur kamu selalu panjang, sehat selalu, dan yang pasti nya kamu di kelilingi orang baik juga rezeki di permudah sederas hujan, Aamiin.</p><p>banyak yang pengen aku sampaiin ke kamu, tapi aku ringkas semuanya dengan satu web ini, bahkan ga cukup menurut aku =]. aku sayang banget samaa kaamu, terimakasih yaa sudah stayy sama aku, maaf kalau aku cuma ngasi hadiah kecil ke kamu, tapi sayang nya aku ke kamu gaa keecill kook____T kayanya kalaau kita ga ldr aku bisaa tau ceplokin kamu, HAHAHA, mungkin ini alasann kita ga keteemuu..?</p><p>tetep sama aku yaa, kita sama sama jadi pribadi yang lebih baik untuk hubungan kita kedepannyaa yaa, aku gamaau kamu peergi begitupun sebaliknya, aku gamaau pergi ninggaalin kaamu. aku bingung maau nyampeiin gimana lagi. once again, happy birthdaay cintuuy, i hope everything you want will be achieved soon at your current age and may there be many good people around you so that you still feel safe with them, thank you for being born in this world sayaaang____&lt;!</p><p class="sig">dari Lia ♥</p></div><button class="btn">Tutup surat</button>';
       L.appendChild(c);c.querySelector('button').onclick=()=>{L.hidden=true;L.innerHTML='';L.style.background='';confetti();done()}},1400)},{once:true})}
 function reset(){TM.forEach(clearTimeout);TM=[];PA=[];phase='key';prog=rot=gifts=0;tempo=1;document.body.classList.remove('day');W.setAttribute('class','');$('#hud').style.visibility='';$('#play').hidden=true;$('#play').innerHTML='';$('#play').style.background='';$('#card').hidden=true;build();bind();
-  hint('Wind the key… (drag it in circles, or tap it)');$('#replay').hidden=true}
+  hint('Putar kuncinya… (seret melingkar, atau ketuk)');$('#replay').hidden=true}
 /* key drag */
 function bind(){const k=$('#key');let last=0,moved=0,down=false;
   const a=e=>{const[x,y]=pos($('#kr'));return Math.atan2(e.clientY-y,e.clientX-x)};
